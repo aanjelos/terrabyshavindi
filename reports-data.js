@@ -1,7 +1,7 @@
 window.reportsDataConfig = {
   "billing": {
     "monthlyCharge": {
-      "amount": "Payment pending: October",
+      "amount": "Payment pending: November",
       "dueDate": "Due 28th of Each Month"
     },
     "annualRenewal": {
@@ -272,6 +272,64 @@ window.reportsDataConfig = {
         { "device": "Desktop", "percentage": 50.0 },
         { "device": "Mobile", "percentage": 45.0 },
         { "device": "Tablet", "percentage": 5.0 }
+      ]
+    },
+    {
+      "monthId": "november-2026",
+      "label": "November 2026",
+      "period": "28 October, 2026 - 27 November, 2026",
+      "overview": {
+        "activeUsers": 104,
+        "newUsers": 105,
+        "avgEngagementTimeSeconds": 50
+      },
+      "searchPerformance": {
+        "clicks": 24,
+        "impressions": 772,
+        "ctr": 3.1,
+        "position": 6.7
+      },
+      "generativeAi": {
+        "impressions": 146,
+        "topPages": [
+          { "page": "/blog/the-story-of-terracotta-in-sri-lankan-architecture/", "impressions": 70 },
+          { "page": "/", "impressions": 59 },
+          { "page": "/blog/why-drinking-water-from-a-terracotta-filter-tastes-so-much-better/", "impressions": 16 },
+          { "page": "/blog/why-your-plants-need-terracotta-pots-more-than-ever-during-the-rains/", "impressions": 2 },
+          { "page": "/blog/simple-ways-to-keep-your-home-feeling-fresh-during-the-wet-season/", "impressions": 1 }
+        ]
+      },
+      "topQueries": [
+        { "query": "terracotta tiles sri lanka", "clicks": 0, "impressions": 19 },
+        { "query": "shavindi", "clicks": 0, "impressions": 18 },
+        { "query": "terracotta sri lanka", "clicks": 0, "impressions": 17 },
+        { "query": "building", "clicks": 0, "impressions": 9 },
+        { "query": "clay tiles sri lanka", "clicks": 0, "impressions": 5 },
+        { "query": "terracotta tiles dankotuwa price list", "clicks": 0, "impressions": 5 },
+        { "query": "material", "clicks": 0, "impressions": 4 },
+        { "query": "terracotta wall tiles sri lanka", "clicks": 0, "impressions": 4 },
+        { "query": "terracotta", "clicks": 0, "impressions": 3 },
+        { "query": "terracota", "clicks": 0, "impressions": 2 }
+      ],
+      "trafficSources": [
+        { "source": "Direct", "value": 72 },
+        { "source": "Google Organic", "value": 32 },
+        { "source": "Facebook", "value": 16 },
+        { "source": "ChatGPT", "value": 4 },
+        { "source": "Bing", "value": 3 }
+      ],
+      "topLocations": [
+        { "city": "Colombo, Sri Lanka", "value": 84 },
+        { "city": "Negombo, Sri Lanka", "value": 7 },
+        { "city": "San Jose, USA", "value": 6 },
+        { "city": "Jaffna, Sri Lanka", "value": 3 },
+        { "city": "London, UK", "value": 3 },
+        { "city": "Singapore, Singapore", "value": 3 },
+        { "city": "Melbourne, Australia", "value": 2 }
+      ],
+      "trafficByDevice": [
+        { "device": "Desktop", "percentage": 59.6 },
+        { "device": "Mobile", "percentage": 40.4 }
       ]
     }
   ]

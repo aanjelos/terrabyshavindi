@@ -186,7 +186,7 @@ function loadReportData() {
 
   // If selecting a month with no data, reset lastDisplayed to 0 for next animation
   if (!currentData.overview) {
-    lastDisplayed = { activeUsers: 0, newUsers: 0, avgEngagementTimeSeconds: 0, clicks: 0, impressions: 0, ctr: 0, position: 0, mobilePct: 0 };
+    lastDisplayed = { activeUsers: 0, newUsers: 0, avgEngagementTimeSeconds: 0, clicks: 0, impressions: 0, ctr: 0, position: 0, mobilePct: 0, genAiImpressions: 0 };
   }
 
   renderOverview();
@@ -312,6 +312,58 @@ function renderSearchPerformance() {
   lastDisplayed.impressions = d.impressions;
   lastDisplayed.ctr = d.ctr;
   lastDisplayed.position = d.position;
+}
+
+
+function renderGenerativeAi() {
+  const d = currentData.generativeAi;
+  const p = previousData?.generativeAi;
+  const card = document.getElementById('genai-card');
+  const el = document.getElementById('genai-content');
+  if (!d) {
+    if (card) {
+      card.style.display = 'none';
+      card.classList.add('hide-in-print', 'no-print', 'is-empty');
+    }
+    return;
+  }
+  if (card) {
+    card.style.display = 'block';
+    card.classList.remove('hide-in-print', 'no-print', 'is-empty');
+  }
+
+  let pagesRows = '';
+  if (d.topPages && d.topPages.length > 0) {
+    d.topPages.forEach((item, i) => {
+      pagesRows += `<tr class="stagger-item" style="animation-delay: ${i * 0.05}s">
+        <td style="font-family: monospace; font-size: 0.85rem; color: var(--jet-black);">${item.page}</td>
+        <td style="text-align:right; font-weight: 600;">${item.impressions}</td>
+      </tr>`;
+    });
+  }
+
+  el.innerHTML = `
+    <div style="display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 20px;">
+      <div class="stat-box" style="flex: 0 0 220px; background: rgba(218, 129, 100, 0.06); padding: 16px 20px; border-radius: 8px; border: 1px solid rgba(218, 129, 100, 0.2);">
+        <div class="stat-label" style="color: var(--burnt-sienna); font-weight: 600;">AI Overview Impressions</div>
+        <div class="stat-value" style="font-size: 2.2rem; margin-top: 4px;">
+          <span id="val-genai-imp">${lastDisplayed.genAiImpressions}</span>
+          ${getTrendHTML(d.impressions, p?.impressions)}
+        </div>
+        <div style="font-size: 0.8rem; color: var(--khaki); margin-top: 4px; line-height: 1.3;">Times cited in Google AI search results</div>
+      </div>
+      <div style="flex: 1; min-width: 280px;">
+        <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--khaki); margin-bottom: 8px; font-weight: 600;">Top Cited Pages in AI Overviews</div>
+        <table>
+          <tr><th>Page</th><th style="text-align:right;">AI Impressions</th></tr>
+          ${pagesRows}
+        </table>
+      </div>
+    </div>
+  `;
+
+  animateValue(document.getElementById('val-genai-imp'), lastDisplayed.genAiImpressions, d.impressions, 1000);
+  lastDisplayed.genAiImpressions = d.impressions;
 }
 
 function renderQueries() {
