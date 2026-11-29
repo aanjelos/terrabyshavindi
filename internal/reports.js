@@ -337,8 +337,11 @@ function renderGenerativeAi() {
   let pagesRows = '';
   if (d.topPages && d.topPages.length > 0) {
     d.topPages.forEach((item, i) => {
+      const displayPage = item.page === '/'
+        ? 'shavindi.lk'
+        : (item.page.startsWith('/') ? `shavindi.lk${item.page}` : item.page);
       pagesRows += `<tr class="stagger-item" style="animation-delay: ${i * 0.05}s">
-        <td style="font-size: 0.9rem; color: var(--jet-black); word-break: break-word;">${item.page}</td>
+        <td style="font-size: 0.9rem; color: var(--jet-black); word-break: break-word;">${displayPage}</td>
         <td style="text-align:right; font-weight: 600; white-space: nowrap; padding-left: 16px;">${item.impressions}</td>
       </tr>`;
     });

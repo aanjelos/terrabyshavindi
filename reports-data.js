@@ -292,11 +292,11 @@ window.reportsDataConfig = {
       "generativeAi": {
         "impressions": 146,
         "topPages": [
-          { "page": "/blog/the-story-of-terracotta-in-sri-lankan-architecture/", "impressions": 70 },
-          { "page": "/", "impressions": 59 },
-          { "page": "/blog/why-drinking-water-from-a-terracotta-filter-tastes-so-much-better/", "impressions": 16 },
-          { "page": "/blog/why-your-plants-need-terracotta-pots-more-than-ever-during-the-rains/", "impressions": 2 },
-          { "page": "/blog/simple-ways-to-keep-your-home-feeling-fresh-during-the-wet-season/", "impressions": 1 }
+          { "page": "shavindi.lk/blog/the-story-of-terracotta-in-sri-lankan-architecture/", "impressions": 70 },
+          { "page": "shavindi.lk", "impressions": 59 },
+          { "page": "shavindi.lk/blog/why-drinking-water-from-a-terracotta-filter-tastes-so-much-better/", "impressions": 16 },
+          { "page": "shavindi.lk/blog/why-your-plants-need-terracotta-pots-more-than-ever-during-the-rains/", "impressions": 2 },
+          { "page": "shavindi.lk/blog/simple-ways-to-keep-your-home-feeling-fresh-during-the-wet-season/", "impressions": 1 }
         ]
       },
       "topQueries": [
