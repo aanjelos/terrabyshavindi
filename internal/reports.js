@@ -4,7 +4,8 @@ let currentData = null;
 let previousData = null;
 let lastDisplayed = {
   activeUsers: 0, newUsers: 0, avgEngagementTimeSeconds: 0,
-  clicks: 0, impressions: 0, ctr: 0, position: 0, mobilePct: 0
+  clicks: 0, impressions: 0, ctr: 0, position: 0, mobilePct: 0,
+  genAiImpressions: 0
 };
 
 // Password Gate Logic
@@ -191,6 +192,7 @@ function loadReportData() {
 
   renderOverview();
   renderSearchPerformance();
+  renderGenerativeAi();
   renderQueries();
   renderSources();
   renderLocations();
@@ -328,7 +330,7 @@ function renderGenerativeAi() {
     return;
   }
   if (card) {
-    card.style.display = 'block';
+    card.style.display = '';
     card.classList.remove('hide-in-print', 'no-print', 'is-empty');
   }
 
@@ -336,26 +338,26 @@ function renderGenerativeAi() {
   if (d.topPages && d.topPages.length > 0) {
     d.topPages.forEach((item, i) => {
       pagesRows += `<tr class="stagger-item" style="animation-delay: ${i * 0.05}s">
-        <td style="font-family: monospace; font-size: 0.85rem; color: var(--jet-black);">${item.page}</td>
-        <td style="text-align:right; font-weight: 600;">${item.impressions}</td>
+        <td style="font-size: 0.9rem; color: var(--jet-black); word-break: break-word;">${item.page}</td>
+        <td style="text-align:right; font-weight: 600; white-space: nowrap; padding-left: 16px;">${item.impressions}</td>
       </tr>`;
     });
   }
 
   el.innerHTML = `
-    <div style="display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 20px;">
-      <div class="stat-box" style="flex: 0 0 220px; background: rgba(218, 129, 100, 0.06); padding: 16px 20px; border-radius: 8px; border: 1px solid rgba(218, 129, 100, 0.2);">
+    <div style="display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start;">
+      <div style="flex: 0 0 240px; width: auto; background: var(--eggshell); padding: 20px; border-radius: 8px; border: 1px solid var(--eggshell-dark);">
         <div class="stat-label" style="color: var(--burnt-sienna); font-weight: 600;">AI Overview Impressions</div>
-        <div class="stat-value" style="font-size: 2.2rem; margin-top: 4px;">
+        <div class="stat-value" style="margin-top: 4px;">
           <span id="val-genai-imp">${lastDisplayed.genAiImpressions}</span>
           ${getTrendHTML(d.impressions, p?.impressions)}
         </div>
-        <div style="font-size: 0.8rem; color: var(--khaki); margin-top: 4px; line-height: 1.3;">Times cited in Google AI search results</div>
+        <div style="font-size: 0.85rem; color: var(--khaki); margin-top: 8px; line-height: 1.4;">Times links to your website were shown in Google AI-generated search answers</div>
       </div>
-      <div style="flex: 1; min-width: 280px;">
-        <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--khaki); margin-bottom: 8px; font-weight: 600;">Top Cited Pages in AI Overviews</div>
+      <div style="flex: 1; min-width: 260px;">
+        <div class="stat-label" style="margin-bottom: 8px;">Top Cited Pages in AI Overviews</div>
         <table>
-          <tr><th>Page</th><th style="text-align:right;">AI Impressions</th></tr>
+          <tr><th>Page</th><th style="text-align:right; white-space: nowrap; padding-left: 16px;">Imp.</th></tr>
           ${pagesRows}
         </table>
       </div>
